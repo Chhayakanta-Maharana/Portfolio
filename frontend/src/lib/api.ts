@@ -1,7 +1,11 @@
 import { TownBootstrap } from "@/types/portfolio";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+function normalizeApiBaseUrl(raw?: string): string {
+  const base = (raw || "http://127.0.0.1:8000/api").trim().replace(/\/+$/, "");
+  return base.endsWith("/api") ? base : `${base}/api`;
+}
+
+export const API_BASE_URL = normalizeApiBaseUrl(process.env.NEXT_PUBLIC_API_URL);
 
 export async function fetchTownData(): Promise<TownBootstrap> {
   const res = await fetch(`${API_BASE_URL}/town/`, {

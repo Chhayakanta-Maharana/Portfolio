@@ -36,7 +36,9 @@ export async function adminLogin(
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.detail || "Invalid credentials.");
+    throw new Error(
+      data.detail || `Login request failed (${res.status}).`
+    );
   }
   return data;
 }
