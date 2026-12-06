@@ -1,0 +1,14 @@
+# Environments & secrets
+backend/.env
+.env
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
